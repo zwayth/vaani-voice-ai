@@ -13,20 +13,25 @@ interrupts. Many calls run in parallel; an operator dashboard shows every call l
 
 ## Run it
 
+Windows, with [uv](https://docs.astral.sh/uv/) installed. The first run creates `.venv`, installs the requirements,
+copies `.env.example` to `.env` and downloads the local Kokoro voice.
+
 ```powershell
-cd D:\voice
+git clone https://github.com/zwayth/vaani-voice-ai.git
+cd vaani-voice-ai
 .\run.ps1
 ```
 Open **http://localhost:8800** → *Start call* → talk. (Headphones give the cleanest barge-in.)
 
-Test everything without a microphone (real synthesized audio, 3 parallel calls, EN + HI + auto, barge-in):
+Test everything without a microphone (real synthesized audio, 3 parallel calls, EN + HI + auto, barge-in).
+From the repo folder:
 ```powershell
-D:\voice\.venv\Scripts\python.exe -I D:\voice\tests\e2e_call.py 3
+.\.venv\Scripts\python.exe -I tests\e2e_call.py 3
 ```
 
-## Make it fast for the pitch (2 minutes)
+## Make it faster (2 minutes)
 Everything works with **zero keys**, but the free keyless LLM is the slowest link (0.4–2.5s, one request at a time).
-Put keys in `D:\voice\.env` (copy of `.env.example`) and restart:
+Put keys in `.env` in the repo folder (created from `.env.example` on first run) and restart:
 
 | Key | What it fixes | Expected effect |
 |---|---|---|
